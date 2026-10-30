@@ -60,3 +60,14 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/* ServiceAccount used only by the logs-pruning CronJob. */}}
+{{- define "geoserver.logsPruningServiceAccountName" -}}
+{{- $logsPruning := .Values.logsPruning | default dict -}}
+{{- $pruningServiceAccount := $logsPruning.serviceAccount | default dict -}}
+{{- if $pruningServiceAccount.create -}}
+{{- default (printf "%s-logs-pruning" (include "geoserver.fullname" .)) $pruningServiceAccount.name -}}
+{{- else -}}
+{{- default (include "geoserver.serviceAccountName" .) $pruningServiceAccount.name -}}
+{{- end -}}
+{{- end -}}

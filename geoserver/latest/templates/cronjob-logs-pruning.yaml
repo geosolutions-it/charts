@@ -18,7 +18,12 @@ spec:
         metadata: {}
         spec:
           restartPolicy: Never
-          serviceAccountName: {{ include "geoserver.serviceAccountName" . }}
+          serviceAccountName: {{ include "geoserver.logsPruningServiceAccountName" . }}
+          automountServiceAccountToken: false
+          {{- with $logsPruning.imagePullSecrets }}
+          imagePullSecrets:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
           {{- with .Values.podSecurityContext }}
           securityContext:
             {{- toYaml . | nindent 12 }}

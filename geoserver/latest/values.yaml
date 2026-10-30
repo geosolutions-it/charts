@@ -25,6 +25,15 @@ logsPruning:
     repository: busybox
     tag: "1.37"
     pullPolicy: IfNotPresent
+  imagePullSecrets: []
+  serviceAccount:
+    # Specifies whether a service account should be created for logs pruning
+    create: false
+    # Annotations to add to the service account
+    annotations: {}
+    # The name of the service account to use.
+    # If not set, a name is generated when create is true. Otherwise GeoServer's account is used
+    name: ""
 
 imagePullSecrets: []
 nameOverride: ""
