@@ -36,17 +36,19 @@ spec:
               protocol: TCP
           startupProbe:
             httpGet:
-              path: /mapstore/
+              path: /mapstore/configs/localConfig.json
               port: http
+            initialDelaySeconds: 30
+            periodSeconds: 5
             failureThreshold: 30
-            periodSeconds: 10
+            timeoutSeconds: 3
           livenessProbe:
             httpGet:
-              path: /mapstore/
+              path: /mapstore/configs/localConfig.json
               port: http
-            initialDelaySeconds: 5
             periodSeconds: 10
             failureThreshold: 3
+            timeoutSeconds: 5
           readinessProbe:
             httpGet:
               path: /mapstore/
